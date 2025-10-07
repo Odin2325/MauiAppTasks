@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppTasks.MainPage"
+             xmlns:viewmodel="clr-namespace:AppTasks.ViewModel"
+             x:DataType="viewmodel:MainViewModel">
+
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="Auto,*,Auto"
+          VerticalOptions="Center"
+          Padding="20,0,10,0">
+
+            <!-- Left flame -->
+            <Image x:Name="LeftFire"
+               Grid.Column="0"
+               Source="fire2.png"
+               HeightRequest="45"
+               WidthRequest="45"
+               Aspect="AspectFit"
+               VerticalOptions="Center"
+               Scale="1.3"
+               Margin="-20,0,0,0" />
+
+            <!-- Center title -->
+            <Label Grid.Column="1"
+               Text="Workout"
+               FontSize="24"
+               FontAttributes="Bold"
+               TextColor="Black"
+               HorizontalOptions="Center"
+               VerticalOptions="Center" />
+
+            <!-- Right flame -->
+            <Image x:Name="RightFire"
+               Grid.Column="2"
+               Source="fire2.png"
+               HeightRequest="45"
+               WidthRequest="45"
+               Aspect="AspectFit"
+               VerticalOptions="Center"
+               Scale="1.3"
+               Margin="0,0,5,0" />
+        </Grid>
+    </Shell.TitleView>
+
+
+
+
+    <Grid RowDefinitions="100, Auto, *"
+          ColumnDefinitions=".75*,.25*"
+          Padding="10"
+          RowSpacing="10"
+          ColumnSpacing="10"
+          Background="Beige">
+
+        <Entry Placeholder="Enter task"
+               Text="{Binding Text}"
+               Grid.Row="1"
+               Grid.Column="0"/>
+
+        <Button Text="Add"
+                Command="{Binding AddCommand}"
+                Grid.Row="1"
+                Grid.Column="1"/>
+
+        
+
+        <CollectionView Grid.Row="2" Grid.ColumnSpan="2"
+                        ItemsSource="{Binding Items}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="{x:Type x:String}">
+                    
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Delete"
+                                           BackgroundColor="Red"
+                                           Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:MainViewModel}}, Path=DeleteCommand}"
+                                           CommandParameter="{Binding .}"/>
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <!-- Layout for each row -->
+                        <Grid Padding="5">
+                            <Border Padding="10"
+                            Stroke="LightGray"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 8">
+
+                                <!-- Inner layout with 2 columns -->
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+
+                                    <!-- The task text (bound to your string) -->
+                                    <Label Grid.Row="1" Grid.Column="0"
+                                   Text="{Binding .}"
+                                   FontSize="20"
+                                   VerticalOptions="Center"
+                                   Margin="0,4,0,0"/>
+
+                                    <!-- Right-side numeric input -->
+                                    <Entry Grid.RowSpan="2" Grid.Column="1"
+                                   WidthRequest="60"
+                                   Keyboard="Numeric"
+                                   Placeholder="0"
+                                   HorizontalOptions="End"
+                                   VerticalOptions="Center"
+                                   Margin="10,0,0,0" />
+                                </Grid>
+
+                            </Border>
+                        </Grid>
+                    </SwipeView>
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
